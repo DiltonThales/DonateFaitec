@@ -1,0 +1,5 @@
+INSERT INTO usuario (nome, email, senha, telefone, cpf, doadora, receptora, profissional, latitude, longitude, data_criacao, cidade_id) VALUES ('Tiburssin Tiburssius', 'a@a', 'a', NULL, NULL, true, false, true, 0.0, 0.0, NOW(), 1);
+INSERT INTO usuario (nome, email, senha, telefone, cpf, doadora, receptora, profissional, latitude, longitude, data_criacao, cidade_id) VALUES ('Aroldo Aroldus', 's@s', 'a', NULL, NULL, true, false, true, 0.0, 0.0, NOW(), 1);
+INSERT INTO usuario (nome, email, senha, telefone, cpf, doadora, receptora, profissional, latitude, longitude, data_criacao, cidade_id) VALUES ('Cabral Cabralzius', 'd@d', 'a', NULL, NULL, true, false, true, 0.0, 0.0, NOW(), 1);
+INSERT INTO usuario (nome, email, senha, telefone, cpf, doadora, receptora, profissional, latitude, longitude, data_criacao, cidade_id) VALUES ('Tonin Toninhus', 'f@f', 'a', NULL, NULL, true, false, true, 0.0, 0.0, NOW(), 1);
+INSERT INTO usuario (nome, email, senha, telefone, cpf, doadora, receptora, profissional, latitude, longitude, data_criacao, cidade_id) VALUES ('G G', 'g@g', 'a', NULL, NULL, true, false, true, 0.0, 0.0, NOW(), 1);
