@@ -2,7 +2,6 @@ package com.donate.backend.main.main.service;
 
 import com.donate.backend.main.main.domain.DoacaoModel;
 import com.donate.backend.main.main.repository.DoacaoRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -12,18 +11,21 @@ import java.util.Optional;
 @Service
 public class DoacaoService {
 
-    @Autowired
-    private DoacaoRepository doacaoRepository;
+    private final DoacaoRepository doacaoRepository;
+
+    public DoacaoService(DoacaoRepository doacaoRepository) {
+        this.doacaoRepository = doacaoRepository;
+    }
 
     public List<DoacaoModel> buscarTodos() {
         return doacaoRepository.findAll();
     }
 
-    public List<DoacaoModel> buscarPorUsuarioId(Long idUsuario) {
+    public List<DoacaoModel> buscarPorUsuarioId(int idUsuario) { // ✅ MUDE para int
         return doacaoRepository.findByUsuarioId(idUsuario);
     }
 
-    public Optional<DoacaoModel> buscarPorId(Long id) {
+    public Optional<DoacaoModel> buscarPorId(int id) { // ✅ MUDE para int
         return doacaoRepository.findById(id);
     }
 
@@ -31,11 +33,11 @@ public class DoacaoService {
         return doacaoRepository.save(doacao);
     }
 
-    public void excluir(Long id) {
+    public void excluir(int id) { // ✅ MUDE para int
         doacaoRepository.deleteById(id);
     }
 
-    public void atualizarStatus(Long id, String novoStatus) {
+    public void atualizarStatus(int id, String novoStatus) { // ✅ MUDE para int
         Optional<DoacaoModel> optional = doacaoRepository.findById(id);
         if (optional.isPresent()) {
             DoacaoModel doacao = optional.get();
@@ -44,7 +46,7 @@ public class DoacaoService {
         }
     }
 
-    public void reagendar(Long id, LocalDateTime novaDataHora) {
+    public void reagendar(int id, LocalDateTime novaDataHora) { // ✅ MUDE para int
         Optional<DoacaoModel> optional = doacaoRepository.findById(id);
         if (optional.isPresent()) {
             DoacaoModel doacao = optional.get();

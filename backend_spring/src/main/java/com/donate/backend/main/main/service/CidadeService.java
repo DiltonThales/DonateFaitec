@@ -20,7 +20,7 @@ public class CidadeService {
         return cidadeRepository.findAll();
     }
 
-    public Optional<CidadeModel> buscarPorId(Long id) {
+    public Optional<CidadeModel> buscarPorId(int id) { // ✅ MUDE para int
         return cidadeRepository.findById(id);
     }
 
@@ -28,7 +28,7 @@ public class CidadeService {
         return cidadeRepository.save(cidade);
     }
 
-    public void delete(Long id) {
+    public void delete(int id) { // ✅ MUDE para int
         cidadeRepository.deleteById(id);
     }
 }

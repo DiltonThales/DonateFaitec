@@ -1,132 +1,59 @@
 package com.donate.backend.main.main.domain;
 
-import jakarta.persistence.*;
+import java.time.LocalDateTime;
 
-@Entity
-@Table(name = "usuario")
 public class UsuarioModel {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
+    private int id;
     private String nome;
-    private String telefone;
-    private String senha;
     private String email;
+    private String senha;
+    private String telefone;
     private String cpf;
-
     private Boolean doadora;
     private Boolean receptora;
     private Boolean profissional;
-
     private Double latitude;
     private Double longitude;
-
-    @ManyToOne
-    @JoinColumn(name = "id_cidade", nullable = false)
+    private LocalDateTime dataCriacao;
     private CidadeModel cidade;
 
-    // Getters e Setters
+    // GETTERS e SETTERS MANUAIS
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
 
-    public Long getId() {
-        return id;
-    }
+    public String getNome() { return nome; }
+    public void setNome(String nome) { this.nome = nome; }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+    public String getEmail() { return email; } // ✅ GETTER CORRETO
+    public void setEmail(String email) { this.email = email; }
 
-    public String getNome() {
-        return nome;
-    }
+    public String getSenha() { return senha; }
+    public void setSenha(String senha) { this.senha = senha; }
 
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
+    public String getTelefone() { return telefone; }
+    public void setTelefone(String telefone) { this.telefone = telefone; }
 
-    public String getTelefone() {
-        return telefone;
-    }
+    public String getCpf() { return cpf; }
+    public void setCpf(String cpf) { this.cpf = cpf; }
 
-    public void setTelefone(String telefone) {
-        this.telefone = telefone;
-    }
+    public Boolean getDoadora() { return doadora; }
+    public void setDoadora(Boolean doadora) { this.doadora = doadora; }
 
-    public String getSenha() {
-        return senha;
-    }
+    public Boolean getReceptora() { return receptora; }
+    public void setReceptora(Boolean receptora) { this.receptora = receptora; }
 
-    public void setSenha(String senha) {
-        this.senha = senha;
-    }
+    public Boolean getProfissional() { return profissional; }
+    public void setProfissional(Boolean profissional) { this.profissional = profissional; }
 
-    public String getEmail() {
-        return email;
-    }
+    public Double getLatitude() { return latitude; }
+    public void setLatitude(Double latitude) { this.latitude = latitude; }
 
-    public void setEmail(String email) {
-        this.email = email;
-    }
+    public Double getLongitude() { return longitude; }
+    public void setLongitude(Double longitude) { this.longitude = longitude; }
 
-    public String getCpf() {
-        return cpf;
-    }
+    public LocalDateTime getDataCriacao() { return dataCriacao; }
+    public void setDataCriacao(LocalDateTime dataCriacao) { this.dataCriacao = dataCriacao; }
 
-    public void setCpf(String cpf) {
-        this.cpf = cpf;
-    }
-
-    public Boolean getDoadora() {
-        return doadora;
-    }
-
-    public void setDoadora(Boolean doadora) {
-        this.doadora = doadora;
-    }
-
-    public Boolean getReceptora() {
-        return receptora;
-    }
-
-    public void setReceptora(Boolean receptora) {
-        this.receptora = receptora;
-    }
-
-    public Boolean getProfissional() {
-        return profissional;
-    }
-
-    public void setProfissional(Boolean profissional) {
-        this.profissional = profissional;
-    }
-
-    public Double getLatitude() {
-        return latitude;
-    }
-
-    public void setLatitude(Double latitude) {
-        this.latitude = latitude;
-    }
-
-    public Double getLongitude() {
-        return longitude;
-    }
-
-    public void setLongitude(Double longitude) {
-        this.longitude = longitude;
-    }
-
-    public CidadeModel getCidade() {
-        return cidade;
-    }
-
-    public void setCidade(CidadeModel cidade) {
-        this.cidade = cidade;
-    }
-
-    // Método utilitário para pegar só o ID da cidade, se precisar
-    public Long getIdCidade() {
-        return cidade != null ? cidade.getId() : null;
-    }
+    public CidadeModel getCidade() { return cidade; }
+    public void setCidade(CidadeModel cidade) { this.cidade = cidade; }
 }

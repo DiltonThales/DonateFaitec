@@ -1,4 +1,5 @@
 package com.donate.backend.main.main.security;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -8,6 +9,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
 import java.util.Arrays;
 
 @Configuration
@@ -30,10 +32,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/auth/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/cidades/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/cidades/**").permitAll()
-                                .requestMatchers(HttpMethod.POST, "/doacoes").permitAll()
-//                        .requestMatchers(HttpMethod.GET, "/bancos/**").permitAll()
-//                        .requestMatchers(HttpMethod.GET, "/usuarios/**").permitAll()
-//                                .requestMatchers(HttpMethod.PUT, "/usuarios/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/doacoes").permitAll()
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
@@ -41,7 +40,6 @@ public class SecurityConfig {
 
         return http.build();
     }
-
 
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
@@ -63,5 +61,4 @@ public class SecurityConfig {
 
         return source;
     }
-
 }

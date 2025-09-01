@@ -1,23 +1,13 @@
 package com.donate.backend.main.main.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import lombok.Data;
 
+@Data
 public class UsuarioDto {
     private String nome;
     private String telefone;
-    private String senha;
-    private String email;
-    private String cpf;
-    private Boolean doadora;
-    private Boolean receptora;
-    private Boolean profissional;
-    private Double latitude;
-    private Double longitude;
 
-    @JsonProperty("id_cidade")
-    private Long idCidade;
-
-    // Getters e Setters
     public String getNome() {
         return nome;
     }
@@ -105,4 +95,16 @@ public class UsuarioDto {
     public void setIdCidade(Long idCidade) {
         this.idCidade = idCidade;
     }
+
+    private String senha;
+    private String email;
+    private String cpf;
+    private Boolean doadora;
+    private Boolean receptora;
+    private Boolean profissional;
+    private Double latitude;
+    private Double longitude;
+
+    @JsonProperty("id_cidade")
+    private Long idCidade;
 }

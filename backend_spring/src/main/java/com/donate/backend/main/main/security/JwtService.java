@@ -21,14 +21,13 @@ public class JwtService {
         Map<String, Object> claims = new HashMap<>();
         claims.put("nome", usuario.getNome());
         claims.put("role", determinarRole(usuario));
-        claims.put("id", usuario.getId()); // Adiciona o ID do usuário
-
+        claims.put("id", usuario.getId());
 
         return Jwts.builder()
                 .setClaims(claims)
                 .setSubject(usuario.getEmail())
                 .setIssuedAt(new Date())
-                .setExpiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60)) // 1h
+                .setExpiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60))
                 .signWith(key, SignatureAlgorithm.HS256)
                 .compact();
     }
@@ -37,17 +36,12 @@ public class JwtService {
         if (Boolean.TRUE.equals(usuario.getProfissional())) return "PROFISSIONAL";
         if (Boolean.TRUE.equals(usuario.getReceptora())) return "RECEPTORA";
         if (Boolean.TRUE.equals(usuario.getDoadora())) return "DOADORA";
-        return "USUARIO"; // padrão
+        return "USUARIO";
     }
 
     public String extrairUsername(String token) {
         return Jwts.parserBuilder().setSigningKey(key).build()
                 .parseClaimsJws(token).getBody().getSubject();
-    }
-
-    public String extrairRole(String token) {
-        return (String) Jwts.parserBuilder().setSigningKey(key).build()
-                .parseClaimsJws(token).getBody().get("role");
     }
 
     public boolean tokenValido(String token, String username) {
@@ -68,5 +62,4 @@ public class JwtService {
                 .getBody()
                 .get("id")).longValue();
     }
-
 }

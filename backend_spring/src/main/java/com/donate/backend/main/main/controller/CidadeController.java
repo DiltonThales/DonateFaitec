@@ -23,7 +23,7 @@ public class CidadeController {
     }
 
     @GetMapping("/{id}")
-    public CidadeModel getById(@PathVariable Long id) {
+    public CidadeModel getById(@PathVariable int id) { // ✅ MUDE para int
         return cidadeService.buscarPorId(id).orElse(null);
     }
 
@@ -33,7 +33,7 @@ public class CidadeController {
     }
 
     @DeleteMapping("/{id}")
-    public void delete(@PathVariable Long id) {
+    public void delete(@PathVariable int id) { // ✅ MUDE para int
         cidadeService.delete(id);
     }
 }

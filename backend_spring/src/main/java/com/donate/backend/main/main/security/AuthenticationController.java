@@ -2,7 +2,6 @@ package com.donate.backend.main.main.security;
 
 import com.donate.backend.main.main.domain.UsuarioModel;
 import com.donate.backend.main.main.service.UsuarioService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -12,37 +11,23 @@ import org.springframework.web.bind.annotation.*;
 import java.util.Optional;
 
 @RestController
-@RequestMapping("/auth") // endpoint base: /auth/login
+@RequestMapping("/auth")
 public class AuthenticationController {
 
-    @Autowired
-    private AuthenticationManager authenticationManager;
+    private final AuthenticationManager authenticationManager;
+    private final JwtService jwtService;
+    private final UsuarioService usuarioService;
 
-    @Autowired
-    private JwtService jwtService;
+    public AuthenticationController(AuthenticationManager authenticationManager,
+                                    JwtService jwtService,
+                                    UsuarioService usuarioService) {
+        this.authenticationManager = authenticationManager;
+        this.jwtService = jwtService;
+        this.usuarioService = usuarioService;
+    }
 
-    @Autowired
-    private UsuarioService usuarioService;
-
-//    @PostMapping("/login")
-//    public ResponseEntity<?> login(@RequestBody AuthenticationRequest request) {
-//
-//        authenticationManager.authenticate(
-//                new UsernamePasswordAuthenticationToken(
-//                        request.getUsername(),
-//                        request.getPassword()
-//                )
-//        );
-//
-//        UserDetails userDetails = usuarioService.loadUserByUsername(request.getUsername());
-//        String jwt = jwtService.gerarToken(userDetails.getUsername());
-//
-//        return ResponseEntity.ok(new AuthenticationResponse(jwt));
-//    } correto com apenas e-mail no token
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody AuthenticationRequest request) {
-
-        // Autentica com Spring Security
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
                         request.getEmail(),
@@ -50,7 +35,6 @@ public class AuthenticationController {
                 )
         );
 
-        // Busca o usuário completo para gerar o token
         Optional<UsuarioModel> optionalUsuario = usuarioService.buscarPorEmail(request.getEmail());
         if (optionalUsuario.isEmpty()) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Usuário não encontrado");
@@ -61,5 +45,4 @@ public class AuthenticationController {
 
         return ResponseEntity.ok(new AuthenticationResponse(jwt));
     }
-
 }

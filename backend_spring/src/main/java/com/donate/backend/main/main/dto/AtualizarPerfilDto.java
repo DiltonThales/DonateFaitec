@@ -1,10 +1,10 @@
 package com.donate.backend.main.main.dto;
 
+import lombok.Data;
+
+@Data
 public class AtualizarPerfilDto {
     private String nome;
-    private String telefone;
-    private String senhaAntiga; // nova propriedade para validar senha atual
-    private String novaSenha;   // opcional
 
     public String getNome() {
         return nome;
@@ -37,4 +37,8 @@ public class AtualizarPerfilDto {
     public void setNovaSenha(String novaSenha) {
         this.novaSenha = novaSenha;
     }
+
+    private String telefone;
+    private String senhaAntiga;
+    private String novaSenha;
 }

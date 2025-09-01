@@ -2,7 +2,6 @@ package com.donate.backend.main.main.controller;
 
 import com.donate.backend.main.main.domain.BancoLeiteModel;
 import com.donate.backend.main.main.service.BancoLeiteService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -13,19 +12,17 @@ import java.util.Map;
 @RequestMapping("/bancos")
 public class BancoLeiteController {
 
-    @Autowired
-    private BancoLeiteService bancoLeiteService;
+    private final BancoLeiteService bancoLeiteService;
+
+    public BancoLeiteController(BancoLeiteService bancoLeiteService) {
+        this.bancoLeiteService = bancoLeiteService;
+    }
 
     @GetMapping("/proximo")
     public ResponseEntity<?> getBancoMaisProximo(
             @RequestParam double latitude,
-            @RequestParam double longitude)
-             {
-
+            @RequestParam double longitude) {
         Map<String, Object> banco = bancoLeiteService.buscarBancoMaisProximo(latitude, longitude);
-
-
-
         return ResponseEntity.ok(banco);
     }
 

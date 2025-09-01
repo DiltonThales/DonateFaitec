@@ -4,10 +4,9 @@ import com.donate.backend.main.main.domain.BancoLeiteModel;
 import com.donate.backend.main.main.domain.DoacaoModel;
 import com.donate.backend.main.main.domain.UsuarioModel;
 import com.donate.backend.main.main.dto.DoacaoDto;
-import com.donate.backend.main.main.repository.BancoLeiteRepository;
-import com.donate.backend.main.main.repository.UsuarioRepository;
+import com.donate.backend.main.main.service.BancoLeiteService;
 import com.donate.backend.main.main.service.DoacaoService;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.donate.backend.main.main.service.UsuarioService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,41 +19,38 @@ import java.util.Optional;
 @CrossOrigin(origins = "*")
 public class DoacaoController {
 
-    @Autowired
-    private DoacaoService doacaoService;
+    private final DoacaoService doacaoService;
+    private final UsuarioService usuarioService;
+    private final BancoLeiteService bancoLeiteService;
 
-    @Autowired
-    private UsuarioRepository usuarioRepository;
+    public DoacaoController(DoacaoService doacaoService,
+                            UsuarioService usuarioService,
+                            BancoLeiteService bancoLeiteService) {
+        this.doacaoService = doacaoService;
+        this.usuarioService = usuarioService;
+        this.bancoLeiteService = bancoLeiteService;
+    }
 
-    @Autowired
-    private BancoLeiteRepository bancoLeiteRepository;
-
-    // GET: Buscar todas as doações
     @GetMapping
     public List<DoacaoModel> buscarTodas() {
         return doacaoService.buscarTodos();
-
     }
 
-    // GET: Buscar doações por id do usuário
     @GetMapping("/usuario/{idUsuario}")
-    public List<DoacaoModel> buscarPorUsuario(@PathVariable Long idUsuario) {
+    public List<DoacaoModel> buscarPorUsuario(@PathVariable int idUsuario) { // ✅ MUDE para int
         return doacaoService.buscarPorUsuarioId(idUsuario);
     }
 
-    // GET: Buscar por ID da doação
     @GetMapping("/{id}")
-    public ResponseEntity<DoacaoModel> buscarPorId(@PathVariable Long id) {
+    public ResponseEntity<DoacaoModel> buscarPorId(@PathVariable int id) { // ✅ MUDE para int
         Optional<DoacaoModel> doacao = doacaoService.buscarPorId(id);
         return doacao.map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
     }
 
-    // POST: Criar nova doação
     @PostMapping
     public ResponseEntity<DoacaoModel> criar(@RequestBody DoacaoDto dto) {
         DoacaoModel doacao = new DoacaoModel();
 
-        // Monta LocalDateTime juntando data e hora (ex: "2025-06-10T14:30")
         String dataHoraStr = dto.getData_doacao() + "T" + dto.getHora_doacao();
         LocalDateTime dataHora = LocalDateTime.parse(dataHoraStr);
         doacao.setDataDoacao(dataHora);
@@ -62,11 +58,11 @@ public class DoacaoController {
         doacao.setQuantidadeMl(dto.getQuantidade_ml());
         doacao.setStatus("pendente");
 
-        BancoLeiteModel banco = bancoLeiteRepository.findById(dto.getId_bancos_de_leite())
+        BancoLeiteModel banco = bancoLeiteService.findById(dto.getId_bancos_de_leite().intValue()) // ✅ CONVERTE Long para int
                 .orElseThrow(() -> new RuntimeException("Banco de leite não encontrado"));
         doacao.setBancoDeLeite(banco);
 
-        UsuarioModel usuario = usuarioRepository.findById(dto.getId_usuario())
+        UsuarioModel usuario = usuarioService.buscarPorId(dto.getId_usuario().intValue()) // ✅ CONVERTE Long para int
                 .orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
         doacao.setUsuario(usuario);
 
@@ -74,25 +70,21 @@ public class DoacaoController {
         return ResponseEntity.ok(salva);
     }
 
-    // PUT: Atualizar status da doação
     @PutMapping("/{id}/status")
-    public ResponseEntity<Void> atualizarStatus(@PathVariable Long id, @RequestBody String novoStatus) {
-        doacaoService.atualizarStatus(id, novoStatus.replace("\"", "")); // remove aspas do JSON
+    public ResponseEntity<Void> atualizarStatus(@PathVariable int id, @RequestBody String novoStatus) {
+        doacaoService.atualizarStatus(id, novoStatus.replace("\"", ""));
         return ResponseEntity.ok().build();
     }
 
-    // PUT: Reagendar doação
     @PutMapping("/{id}/reagendar")
-    public ResponseEntity<Void> reagendar(@PathVariable Long id, @RequestBody String novaData) {
+    public ResponseEntity<Void> reagendar(@PathVariable int id, @RequestBody String novaData) {
         doacaoService.reagendar(id, LocalDateTime.parse(novaData.replace("\"", "")));
         return ResponseEntity.ok().build();
     }
 
-    // DELETE: Excluir doação
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> excluir(@PathVariable Long id) {
+    public ResponseEntity<Void> excluir(@PathVariable int id) { // ✅ MUDE para int
         doacaoService.excluir(id);
         return ResponseEntity.noContent().build();
     }
-
 }

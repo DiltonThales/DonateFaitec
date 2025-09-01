@@ -7,7 +7,6 @@ import com.donate.backend.main.main.dto.AtualizarPerfilDto;
 import com.donate.backend.main.main.dto.UsuarioDto;
 import com.donate.backend.main.main.service.CidadeService;
 import com.donate.backend.main.main.service.UsuarioService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -17,12 +16,13 @@ import java.util.List;
 @RequestMapping("/usuarios")
 public class UsuarioController {
 
-    @Autowired
-    private UsuarioService usuarioService;
+    private final UsuarioService usuarioService;
+    private final CidadeService cidadeService;
 
-
-    @Autowired
-    private CidadeService cidadeService;
+    public UsuarioController(UsuarioService usuarioService, CidadeService cidadeService) {
+        this.usuarioService = usuarioService;
+        this.cidadeService = cidadeService;
+    }
 
     @GetMapping
     public ResponseEntity<List<UsuarioModel>> listarTodos() {
@@ -30,7 +30,7 @@ public class UsuarioController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<UsuarioModel> buscarPorId(@PathVariable Long id) {
+    public ResponseEntity<UsuarioModel> buscarPorId(@PathVariable int id) { // ✅ MUDE para int
         return usuarioService.buscarPorId(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -45,7 +45,7 @@ public class UsuarioController {
 
     @PostMapping("cadastro")
     public ResponseEntity<UsuarioModel> salvar(@RequestBody UsuarioDto usuarioDto) {
-        CidadeModel cidade = cidadeService.buscarPorId(usuarioDto.getIdCidade())
+        CidadeModel cidade = cidadeService.buscarPorId(usuarioDto.getIdCidade().intValue()) // ✅ CONVERTE Long para int
                 .orElseThrow(() -> new RuntimeException("Cidade não encontrada"));
 
         UsuarioModel usuario = new UsuarioModel();
@@ -59,22 +59,21 @@ public class UsuarioController {
         usuario.setProfissional(usuarioDto.getProfissional());
         usuario.setLatitude(usuarioDto.getLatitude());
         usuario.setLongitude(usuarioDto.getLongitude());
-        usuario.setCidade(cidade); // aqui você liga o ID com o objeto CidadeModel
+        usuario.setCidade(cidade);
 
         UsuarioModel novoUsuario = usuarioService.salvar(usuario);
         return ResponseEntity.ok(novoUsuario);
     }
 
-
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deletar(@PathVariable Long id) {
+    public ResponseEntity<Void> deletar(@PathVariable int id) { // ✅ MUDE para int
         usuarioService.deletar(id);
         return ResponseEntity.noContent().build();
     }
 
     @PutMapping("/{id}/localizacao")
     public ResponseEntity<Void> atualizarLocalizacao(
-            @PathVariable Long id,
+            @PathVariable int id, // ✅ MUDE para int
             @RequestBody AtualizarLocalizacaoDto dto) {
         usuarioService.atualizarLocalizacao(id, dto.getLatitude(), dto.getLongitude());
         return ResponseEntity.noContent().build();
@@ -82,15 +81,9 @@ public class UsuarioController {
 
     @PutMapping("/{id}/perfil")
     public ResponseEntity<Void> atualizarPerfil(
-            @PathVariable Long id,
+            @PathVariable int id, // ✅ MUDE para int
             @RequestBody AtualizarPerfilDto dto) {
-
-        usuarioService.atualizarPerfil(id, dto);  // <--- Chamada correta
-
+        usuarioService.atualizarPerfil(id, dto);
         return ResponseEntity.noContent().build();
     }
-
-
-
-
 }

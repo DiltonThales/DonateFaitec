@@ -1,11 +1,18 @@
 package com.donate.backend.main.main.dto;
 
+import lombok.Data;
+
+@Data
 public class AtualizarLocalizacaoDto {
     private Double latitude;
-    private Double longitude;
 
-    // Getters e setters
+    public Double getLongitude() {
+        return longitude;
+    }
 
+    public void setLongitude(Double longitude) {
+        this.longitude = longitude;
+    }
 
     public Double getLatitude() {
         return latitude;
@@ -15,11 +22,5 @@ public class AtualizarLocalizacaoDto {
         this.latitude = latitude;
     }
 
-    public Double getLongitude() {
-        return longitude;
-    }
-
-    public void setLongitude(Double longitude) {
-        this.longitude = longitude;
-    }
+    private Double longitude;
 }
